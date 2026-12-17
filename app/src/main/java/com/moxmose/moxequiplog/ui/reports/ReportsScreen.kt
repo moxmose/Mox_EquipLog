@@ -4,6 +4,7 @@ package com.moxmose.moxequiplog.ui.reports
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfDocument
 import androidx.activity.compose.BackHandler
@@ -345,7 +346,7 @@ fun ReportBaseScreen(
                                     }
                                     context.startActivity(Intent.createChooser(intent, "Condividi Snapshot PDF"))
                                 } catch (e: Exception) {
-                                    e.printStackTrace()
+                                    Log.e("ReportsScreen", "Error creating snapshot PDF", e)
                                     snackbarHostState.showSnackbar("Errore durante la creazione dello snapshot")
                                 } finally {
                                     isSharingPdf = false
@@ -381,7 +382,7 @@ fun shareCsvFile(context: Context, fileName: String, content: String) {
         }
         context.startActivity(Intent.createChooser(sendIntent, "Esporta report"))
     } catch (e: Exception) {
-        e.printStackTrace()
+        Log.e("ReportsScreen", "Error exporting CSV report", e)
     }
 }
 
@@ -1716,7 +1717,7 @@ fun shareJournalPdf(context: Context, uiState: ReportsUiState, items: List<Pair<
         }
         context.startActivity(Intent.createChooser(intent, "Condividi Libro Giornale PDF"))
     } catch (e: Exception) {
-        e.printStackTrace()
+        Log.e("ReportsScreen", "Error exporting CSV report", e)
     }
 }
 

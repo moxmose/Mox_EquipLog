@@ -1,6 +1,7 @@
 package com.moxmose.moxequiplog.utils
 
 import android.content.Context
+import android.util.Log
 import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential
 import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
@@ -50,7 +51,7 @@ class CalendarManager(private val context: Context) {
             val createdEvent = service.events().insert("primary", event).execute()
             createdEvent.id
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("CalendarManager", "Error adding event", e)
             null
         }
     }
@@ -61,7 +62,7 @@ class CalendarManager(private val context: Context) {
             service.events().delete("primary", eventId).execute()
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("CalendarManager", "Error deleting event", e)
             false
         }
     }
@@ -85,7 +86,7 @@ class CalendarManager(private val context: Context) {
             service.events().update("primary", eventId, event).execute()
             true
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.e("CalendarManager", "Error updating event", e)
             false
         }
     }
