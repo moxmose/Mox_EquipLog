@@ -36,7 +36,7 @@ val appModule = module {
             "mox_equiplog.db"
         )
         .addCallback(AppDatabase.CALLBACK)
-        .addMigrations(AppDatabase.MIGRATION_1_2)
+        .fallbackToDestructiveMigration(true)
         .build()
     }
 
