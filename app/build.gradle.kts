@@ -10,12 +10,12 @@ plugins {
 
 android {
     namespace = "com.moxmose.moxequiplog"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.moxmose.moxequiplog"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.5.0"
 
@@ -134,6 +134,10 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
+
+    // AppFunctions
+    implementation("androidx.appfunctions:appfunctions:1.0.0")
+    ksp("androidx.appfunctions:appfunctions-compiler:1.0.0")
 
     // Color Picker
     implementation("com.github.skydoves:colorpicker-compose:1.0.0")

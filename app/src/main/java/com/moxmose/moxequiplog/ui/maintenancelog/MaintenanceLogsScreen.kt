@@ -413,7 +413,7 @@ fun MaintenanceLogScreenContent(
             }
         }
     ) { paddingValues ->
-        Column(modifier = Modifier.padding(paddingValues).fillMaxSize()) {
+        Column(modifier = Modifier.padding(paddingValues).consumeWindowInsets(paddingValues).fillMaxSize()) {
             UnifiedSectionSelector(
                 allSections = allSections,
                 selectedSectionId = selectedSectionId,

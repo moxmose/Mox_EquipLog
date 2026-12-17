@@ -446,4 +446,76 @@ class OptionsViewModelTest {
             assertEquals(list, awaitItem())
         }
     }
+
+    @Test
+    fun addMeasurementUnit_withValidData_callsDao() = runTest {
+        val label = "km"
+        val description = "Kilometers"
+        val decimals = 0
+        coEvery { measurementUnitDao.insertUnit(any()) } returns Unit
+
+        viewModel.addMeasurementUnit(label, description, decimals)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { measurementUnitDao.insertUnit(any()) }
+    }
+
+    @Test
+    fun updateMeasurementUnit_callsDao() = runTest {
+        val unit = MeasurementUnit(1, "km", "Kilometers", false, false, 0, 0)
+        coEvery { measurementUnitDao.updateUnit(unit) } returns Unit
+
+        viewModel.updateMeasurementUnit(unit)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { measurementUnitDao.updateUnit(unit) }
+    }
+
+    @Test
+    fun deleteMeasurementUnit_callsDao() = runTest {
+        val unit = MeasurementUnit(1, "km", "Kilometers", false, false, 0, 0)
+        coEvery { measurementUnitDao.deleteUnit(unit) } returns Unit
+
+        viewModel.deleteMeasurementUnit(unit)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { measurementUnitDao.deleteUnit(unit) }
+    }
+
+    @Test
+    fun addSection_withValidData_callsRepository() = runTest {
+        val name = "Section 1"
+        val icon = "build"
+        val photo = null
+        val color = "#FF0000"
+        val unitId = 1
+        coEvery { sectionRepository.insertSection(any()) } returns 1L
+
+        viewModel.addSection(name, icon, photo, color, unitId)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { sectionRepository.insertSection(any()) }
+    }
+
+    @Test
+    fun updateSection_callsRepository() = runTest {
+        val section = Section(1, "Section 1", "build", null, "#FF0000", 0, false)
+        coEvery { sectionRepository.updateSection(section) } returns Unit
+
+        viewModel.updateSection(section)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { sectionRepository.updateSection(section) }
+    }
+
+    @Test
+    fun deleteSection_callsRepository() = runTest {
+        val section = Section(99, "Section 1", "build", null, "#FF0000", 0, false)
+        coEvery { sectionRepository.deleteSection(section) } returns Unit
+
+        viewModel.deleteSection(section)
+        testDispatcher.scheduler.advanceUntilIdle()
+
+        coVerify { sectionRepository.deleteSection(section) }
+    }
 }

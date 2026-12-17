@@ -317,7 +317,7 @@ fun OperationTypeScreenContent(
             )
         }
 
-        Column(Modifier.padding(paddingValues).fillMaxSize()) {
+        Column(Modifier.padding(paddingValues).consumeWindowInsets(paddingValues).fillMaxSize()) {
             UnifiedSectionSelector(
                 allSections = allSections,
                 selectedSectionId = selectedSectionId,
