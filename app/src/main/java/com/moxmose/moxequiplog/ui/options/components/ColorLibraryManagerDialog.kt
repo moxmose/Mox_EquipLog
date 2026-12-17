@@ -141,3 +141,26 @@ fun ColorLibraryManagerDialog(
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun ColorLibraryManagerDialogPreview() {
+    MaterialTheme {
+        ColorLibraryManagerDialog(
+            mode = ColorManagerMode.CATEGORY_PICKER,
+            title = "Color Library",
+            allColors = listOf(
+                AppColor(1L, "#4285F4", "Google Blue", false, 0, false),
+                AppColor(2L, "#34A853", "Google Green", false, 1, false)
+            ),
+            selectedHex = "#4285F4",
+            onDismiss = {},
+            onColorSelected = {},
+            onAddColor = { _, _ -> },
+            onUpdateColor = {},
+            onDeleteColor = {},
+            onUpdateOrder = {},
+            onToggleVisibility = {}
+        )
+    }
+}

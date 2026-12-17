@@ -26,7 +26,9 @@ import kotlinx.serialization.Serializable
     ],
     indices = [
         androidx.room.Index(value = ["equipmentId"]),
-        androidx.room.Index(value = ["operationTypeId"])
+        androidx.room.Index(value = ["operationTypeId"]),
+        androidx.room.Index(value = ["equipmentId", "date"]),
+        androidx.room.Index(value = ["operationTypeId", "date"])
     ]
 )
 @Serializable

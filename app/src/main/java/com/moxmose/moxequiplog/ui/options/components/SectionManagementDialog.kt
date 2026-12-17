@@ -238,3 +238,29 @@ fun SectionManagementDialog(
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun SectionManagementDialogPreview() {
+    MaterialTheme {
+        SectionManagementDialog(
+            allSections = listOf(
+                Section(1, "Vehicles", "directions_car", null, "#4285F4", 0, false),
+                Section(2, "Tools", "build", null, "#34A853", 1, false)
+            ),
+            allColors = emptyList(),
+            allImages = emptyList(),
+            allUnits = emptyList(),
+            categoriesUiState = emptyList(),
+            onDismiss = {},
+            onAddSection = { _, _, _, _, _ -> },
+            onUpdateSection = {},
+            onCloneSection = {},
+            onDeleteSection = {},
+            onUpdateSectionsOrder = {},
+            onShowColorManagerCustom = {},
+            onAddImage = { _, _ -> },
+            sectionUsageCounts = mapOf(1 to 3, 2 to 8)
+        )
+    }
+}

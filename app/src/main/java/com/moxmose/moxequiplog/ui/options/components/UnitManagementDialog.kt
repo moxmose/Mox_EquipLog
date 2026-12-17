@@ -173,3 +173,26 @@ fun UnitManagementDialog(
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Composable
+fun UnitManagementDialogPreview() {
+    MaterialTheme {
+        UnitManagementDialog(
+            allUnits = listOf(
+                MeasurementUnit(1, "km", "Kilometers", false, false, 0, 0),
+                MeasurementUnit(2, "hours", "Hours", false, false, 1, 0)
+            ),
+            defaultUnitId = 1,
+            onDismiss = {},
+            onAddUnit = { _, _, _ -> },
+            onUpdateUnit = {},
+            onCloneUnit = {},
+            onUpdateUnitsOrder = {},
+            onToggleUnitVisibility = {},
+            onDeleteUnit = {},
+            onToggleDefaultUnit = {},
+            unitUsageCounts = mapOf(1 to 5, 2 to 12)
+        )
+    }
+}

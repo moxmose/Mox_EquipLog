@@ -32,7 +32,8 @@ fun ImageIcon(
     category: String? = "",
     borderColor: Color? = null,
     contentPadding: Dp = 0.dp,
-    tint: Color? = null
+    tint: Color? = null,
+    contentDescription: String? = null
 ) {
     Box(
         modifier = modifier
@@ -48,7 +49,7 @@ fun ImageIcon(
                 photoUri != null -> {
                     AsyncImage(
                         model = photoUri,
-                        contentDescription = null,
+                        contentDescription = contentDescription,
                         modifier = Modifier.fillMaxSize().clip(CircleShape),
                         contentScale = ContentScale.Crop
                     )
@@ -56,7 +57,7 @@ fun ImageIcon(
                 iconIdentifier != null -> {
                     Icon(
                         imageVector = EquipmentIconProvider.getIcon(iconIdentifier, category ?: Category.EQUIPMENT),
-                        contentDescription = null,
+                        contentDescription = contentDescription,
                         modifier = Modifier.fillMaxSize(),
                         tint = tint ?: MaterialTheme.colorScheme.onSecondaryContainer
                     )
@@ -65,7 +66,7 @@ fun ImageIcon(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
                             imageVector = Icons.Default.NotInterested,
-                            contentDescription = null,
+                            contentDescription = contentDescription,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
